@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Business Directory - Search and filter businesses by category, city, or keyword.">
+    <title>Rehbar — Business Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="site-header">
+        <!-- Dark/Light mode toggle button -->
+        <button id="theme-toggle" title="Toggle dark/light mode">
+            <span id="toggle-icon">☀️</span>
+        </button>
+        <h1><span class="brand">Rehbar</span> — Business Directory</h1>
+        <p>Find hotels, restaurants, and IT companies across Pakistan</p>
+    </header>
+
+    <!-- ===== FILTER CONTROLS ===== -->
+    <section id="filter-section">
+        <div id="filter-bar">
+
+            <!-- Category dropdown -->
+            <div class="filter-group">
+                <label for="category-filter">Category</label>
+                <select id="category-filter">
+                    <option value="All">All Categories</option>
+                    <option value="Hotel">Hotel</option>
+                    <option value="Restaurant">Restaurant</option>
+                    <option value="IT Company">IT Company</option>
+                </select>
+            </div>
+
+            <!-- City dropdown -->
+            <div class="filter-group">
+                <label for="city-filter">City</label>
+                <select id="city-filter">
+                    <option value="All">All Cities</option>
+                    <!-- Cities will be added by JavaScript -->
+                </select>
+            </div>
+
+            <!-- Search box -->
+            <div class="filter-group">
+                <label for="search-box">Search</label>
+                <input type="text" id="search-box" placeholder="Type a name or keyword...">
+            </div>
+
+        </div>
+        <!-- Show how many results are visible -->
+        <p id="result-count">Showing 0 businesses</p>
+    </section>
+
+    <!-- ===== BUSINESS CARDS GRID ===== -->
+    <main id="cards-grid">
+        <!-- Cards will be inserted here by JavaScript -->
+    </main>
+
+    <!-- ===== MODAL POPUP (hidden by default) ===== -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal-box">
+            <!-- Close button -->
+            <button id="modal-close-btn">&times;</button>
+
+            <!-- Colored header (background set by JS based on category) -->
+            <div id="modal-header">
+                <span class="modal-icon" id="modal-icon"></span>
+                <h2 id="modal-name"></h2>
+                <div class="modal-category-label" id="modal-category-label"></div>
+            </div>
+
+            <!-- Details body -->
+            <div id="modal-body">
+                <div class="modal-detail-row">
+                    <span class="detail-label">City</span>
+                    <span class="detail-value" id="modal-city"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Contact</span>
+                    <span class="detail-value" id="modal-contact"></span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Address</span>
+                    <span class="detail-value" id="modal-address"></span>
+                </div>
+                <div class="modal-description">
+                    <span class="detail-label">Description</span>
+                    <span class="detail-value" id="modal-description"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PapaParse CDN for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <!-- Our main script -->
+    <script src="script.js"></script>
+
+</body>
+</html>

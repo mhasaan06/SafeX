@@ -1,0 +1,22 @@
+TASK: Business Directory Website - Search & Filter Frontend
+
+OBJECTIVE: Build the public-facing search/filter UI for a business directory site, using a provided sample CSV of businesses (no live scraping).
+
+STEP-BY-STEP INSTRUCTIONS:
+  1. Take a small sample CSV (hotels, restaurants, IT companies - fictional or public-domain sample data).
+  2. Build category, city, and keyword filters.
+  3. Render results as cards with name, category, city, contact placeholder.
+  4. Add a details modal per business.
+  5. Make the layout responsive.
+
+TOOLS & TECHNIQUES: HTML5, CSS3, JavaScript, PapaParse (CSV parsing)
+
+DELIVERABLES: Working directory demo | Sample CSV used | Short README
+
+DIFFICULTY: Intermediate    |    ESTIMATED TIME: 5-6 days
+
+LEARN FROM: freeCodeCamp.org (YouTube)
+YOUTUBE SEARCH LINK: https://www.youtube.com/results?search_query=freecodecamp+javascript+search+filter+cards+tutorial
+(Search link opens curated, current YouTube results for this exact topic -- more reliable than a single fixed video link, which can go private or get taken down over time.)
+
+Submit your completed task and a short status update to your Group Leader by Friday.

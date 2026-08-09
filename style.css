@@ -1,0 +1,518 @@
+/* ===========================
+   style.css
+   Rehbar — Business Directory
+   Theme: Forest Green + Warm Cream
+   =========================== */
+
+/* ----- CSS Variables (Theme Colors) ----- */
+:root {
+    --primary: #1D4533;        /* dark forest green */
+    --primary-dark: #153627;   /* deeper green for hover */
+    --primary-light: #d6e8e0;  /* light green tint */
+    --accent: #F9D2BA;         /* soft peach */
+    --accent-light: #fce8da;   /* lighter peach tint */
+    --bg: #F7EAE0;             /* warm cream background */
+    --card-bg: #ffffff;        /* white cards on cream */
+    --text-dark: #5E3122;      /* dark brown */
+    --text-medium: #7a5244;    /* medium brown */
+    --text-light: #b29286;     /* muted brown */
+    --shadow-sm: 0 2px 8px rgba(93,49,34,0.08);
+    --shadow-md: 0 4px 16px rgba(93,49,34,0.12);
+    --shadow-lg: 0 8px 30px rgba(93,49,34,0.18);
+    --radius: 10px;
+
+    /* Category badge colors */
+    --cat-hotel: #1D4533;
+    --cat-hotel-bg: #d6e8e0;
+    --cat-restaurant: #5E3122;
+    --cat-restaurant-bg: #f5ddd4;
+    --cat-it: #8b6914;
+    --cat-it-bg: #faecd0;
+}
+
+/* ----- Dark Theme Overrides ----- */
+[data-theme="dark"] {
+    --primary: #1a3a2b;        /* slightly lighter green for dark mode */
+    --primary-dark: #0f261b;
+    --primary-light: #2a5240;
+    --accent: #F9D2BA;
+    --accent-light: #3d2e25;
+    --bg: #1a1a1a;             /* dark background */
+    --card-bg: #252525;        /* dark card */
+    --text-dark: #e8ddd6;      /* light cream text */
+    --text-medium: #bfada2;    /* muted light brown */
+    --text-light: #7a6e66;     /* subtle brown */
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.25);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.35);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.45);
+
+    --cat-hotel: #6fcfa3;
+    --cat-hotel-bg: #1e3a2b;
+    --cat-restaurant: #e8a88a;
+    --cat-restaurant-bg: #3a2219;
+    --cat-it: #e0c06e;
+    --cat-it-bg: #352d14;
+}
+
+
+/* ----- Reset & Base ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    /* Smooth transition when switching themes */
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+/* =============================
+   Header / Navbar
+   ============================= */
+#site-header {
+    background-color: var(--primary);
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px 24px;
+    position: relative;
+}
+
+/* ---- Theme Toggle Button ---- */
+#theme-toggle {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.3);
+    background-color: rgba(255,255,255,0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.4s ease;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(255,255,255,0.2);
+    border-color: rgba(255,255,255,0.5);
+    transform: scale(1.1);
+}
+
+/* Rotate animation when toggling */
+#theme-toggle.spin {
+    transform: rotate(360deg);
+}
+
+#toggle-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.4s ease;
+}
+
+#site-header h1 {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* Brand name highlight */
+#site-header h1 span.brand {
+    color: var(--accent);
+}
+
+#site-header p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+}
+
+
+/* =============================
+   Filter Section
+   ============================= */
+#filter-section {
+    max-width: 1100px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+}
+
+#filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    background-color: var(--card-bg);
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border-top: 3px solid var(--primary);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.filter-group select,
+.filter-group input {
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: #fafbfc;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+    border-color: var(--primary);
+}
+
+#result-count {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--text-medium);
+    font-weight: 500;
+}
+
+
+/* =============================
+   Cards Grid
+   ============================= */
+#cards-grid {
+    max-width: 1100px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+
+/* =============================
+   Individual Card
+   ============================= */
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 22px 22px 18px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #eee;
+    position: relative;
+}
+
+/* Hover: lift up and deeper shadow */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Card header row: icon + name */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.card-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.card-header h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* Category badge on card */
+.card-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/* Badge color variants */
+.badge-hotel {
+    background-color: var(--cat-hotel-bg);
+    color: var(--cat-hotel);
+}
+.badge-restaurant {
+    background-color: var(--cat-restaurant-bg);
+    color: var(--cat-restaurant);
+}
+.badge-it {
+    background-color: var(--cat-it-bg);
+    color: var(--cat-it);
+}
+
+/* Card detail rows */
+.card-detail {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+    margin-bottom: 4px;
+}
+
+.card-detail span.detail-icon {
+    margin-right: 6px;
+}
+
+
+/* =============================
+   No Results Message
+   ============================= */
+#no-results {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1rem;
+    padding: 50px 20px;
+    grid-column: 1 / -1;
+}
+
+
+/* =============================
+   Modal Overlay
+   ============================= */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    /* Fade-in animation */
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+/* When modal is visible */
+#modal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hidden class — fully off */
+#modal-overlay.hidden {
+    display: none;
+}
+
+
+/* =============================
+   Modal Box
+   ============================= */
+#modal-box {
+    background-color: var(--card-bg);
+    border-radius: 14px;
+    max-width: 520px;
+    width: 92%;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    /* Scale-in animation */
+    transform: scale(0.92);
+    transition: transform 0.25s ease;
+}
+
+#modal-overlay.visible #modal-box {
+    transform: scale(1);
+}
+
+/* Modal colored header (set dynamically by JS) */
+#modal-header {
+    padding: 22px 26px 18px;
+    color: #fff;
+    position: relative;
+}
+
+#modal-header .modal-icon {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+#modal-header h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+#modal-header .modal-category-label {
+    font-size: 0.8rem;
+    opacity: 0.85;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Close button — circular, top right */
+#modal-close-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255,255,255,0.25);
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+    line-height: 1;
+}
+
+#modal-close-btn:hover {
+    background-color: rgba(255,255,255,0.45);
+}
+
+/* Modal body — details rows */
+#modal-body {
+    padding: 22px 26px 26px;
+}
+
+.modal-detail-row {
+    display: flex;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.modal-detail-row .detail-label {
+    min-width: 90px;
+    font-weight: 700;
+    color: var(--text-dark);
+    flex-shrink: 0;
+}
+
+.modal-detail-row .detail-value {
+    color: var(--text-medium);
+}
+
+/* Description gets its own full-width block */
+.modal-description {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #eee;
+}
+
+.modal-description .detail-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.modal-description .detail-value {
+    font-size: 0.92rem;
+    color: var(--text-medium);
+    line-height: 1.6;
+}
+
+
+/* =============================
+   Responsive — Mobile
+   ============================= */
+@media (max-width: 600px) {
+    #site-header {
+        padding: 22px 16px 18px;
+    }
+
+    #site-header h1 {
+        font-size: 1.4rem;
+    }
+
+    #filter-bar {
+        flex-direction: column;
+    }
+
+    .filter-group {
+        min-width: 100%;
+    }
+
+    #cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #modal-box {
+        width: 95%;
+        border-radius: 12px;
+    }
+
+    .modal-detail-row {
+        flex-direction: column;
+    }
+
+    .modal-detail-row .detail-label {
+        min-width: auto;
+        margin-bottom: 2px;
+    }
+}
+
+
+/* =============================
+   Dark Mode — element-specific tweaks
+   ============================= */
+[data-theme="dark"] .filter-group select,
+[data-theme="dark"] .filter-group input {
+    background-color: #2a2a2a;
+    border-color: #444;
+    color: var(--text-dark);
+}
+
+[data-theme="dark"] .filter-group select:focus,
+[data-theme="dark"] .filter-group input:focus {
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .card {
+    border-color: #333;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.4s ease;
+}
+
+[data-theme="dark"] #modal-body {
+    background-color: var(--card-bg);
+}
+
+[data-theme="dark"] .modal-description {
+    border-top-color: #3a3a3a;
+}
